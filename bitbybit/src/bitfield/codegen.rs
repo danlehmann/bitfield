@@ -5,7 +5,7 @@ use crate::bitfield::{
 use proc_macro2::{Ident, TokenStream};
 use quote::{quote, TokenStreamExt as _};
 use std::str::FromStr;
-use std::{collections::HashSet, ops::Range};
+use std::{collections::BTreeSet, ops::Range};
 use syn::{LitInt, Type, Visibility};
 
 /// Performs the codegen for the bitfield.
@@ -477,7 +477,7 @@ pub fn make_builder(
         #struct_vis struct #builder_struct_name<#( #params, )*>(#struct_name);
     });
 
-    let mut set_params: HashSet<Vec<bool>> = HashSet::default();
+    let mut set_params: BTreeSet<Vec<bool>> = BTreeSet::new();
     let mut any_overlaps = false;
     let masks: Vec<_> = definitions
         .clone()
